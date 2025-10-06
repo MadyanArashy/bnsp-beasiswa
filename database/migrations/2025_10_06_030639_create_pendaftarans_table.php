@@ -21,6 +21,7 @@ return new class extends Migration
             $table->decimal("ipk", 3, 2);
             $table->string('file_path');
             $table->foreignId("beasiswa_id")->constrained("beasiswas");
+            $table->boolean("verifikasi")->default(0);
         });
     }
 

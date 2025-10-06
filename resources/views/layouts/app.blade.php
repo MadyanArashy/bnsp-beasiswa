@@ -1,35 +1,88 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-  <head>
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'BNSP Beasiswa')</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
     @vite('resources/css/app.css')
-  </head>
-  <body class="font-sans bg-gray-200 text-gray-900 min-h-screen flex flex-col">
-    <nav role="navigation" class="max-w-screen-xl mx-auto p-4 bg-gray-50 mt-6 rounded-xl">
-        <ul>
-            <li class="font-semibold text-gray-700 underline hover:opacity-60">
-                <a href="/">Daftar Beasiswa</a>
-            </li>
-        </ul>
-    </nav>
+</head>
+<body class="font-sans bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 text-gray-900 min-h-screen">
+
+    <!-- Header with gradient -->
+    <header class="bg-white shadow-sm border-b border-amber-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-amber-400 to-orange-500 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">🎓</span>
+                    </div>
+                    <h1 class="text-xl font-bold text-gray-800">BNSP Beasiswa</h1>
+                </div>
+
+                <nav role="navigation" class="hidden md:flex space-x-1">
+                    <a href="/" class="px-4 py-2 rounded-lg text-sm font-medium transition-all {{ request()->is('/') ? 'bg-amber-500 text-white shadow-md' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-600' }}">
+                        Daftar Beasiswa
+                    </a>
+                    <a href="/list" class="px-4 py-2 rounded-lg text-sm font-medium transition-all {{ request()->is('list') ? 'bg-amber-500 text-white shadow-md' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-600' }}">
+                        List Pendaftar
+                    </a>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile menu -->
+            <nav id="mobile-menu" class="hidden md:hidden pb-4 space-y-2">
+                <a href="/" class="block px-4 py-2 rounded-lg text-sm font-medium {{ request()->is('/') ? 'bg-amber-500 text-white' : 'text-gray-600 hover:bg-amber-50' }}">
+                    Daftar Beasiswa
+                </a>
+                <a href="/list" class="block px-4 py-2 rounded-lg text-sm font-medium {{ request()->is('list') ? 'bg-amber-500 text-white' : 'text-gray-600 hover:bg-amber-50' }}">
+                    List Pendaftar
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Success notification -->
     @if(session("success"))
-        <div>
-            Berhasil!
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+            <div class="bg-green-50 border-l-4 border-green-500 rounded-lg p-4 shadow-sm animate-fade-in">
+                <div class="flex items-center">
+                    <span class="text-green-500 text-xl mr-3">✓</span>
+                    <p class="text-green-800 font-medium">{{ session("success") }}</p>
+                </div>
+            </div>
         </div>
     @endif
-    <main role="main"
-            class="flex-grow transition-all duration-300 relative w-full max-w-screen-xl mx-auto py-6">
+
+    <main role="main" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         @yield("content")
     </main>
 
-  <!-- Global Scripts -->
-  @vite('resources/js/app.js')
+    <!-- Footer -->
+    <footer class="mt-auto bg-white border-t border-gray-200 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-600 text-sm">
+            <p>&copy; {{ date('Y') }} BNSP Beasiswa. All rights reserved.</p>
+        </div>
+    </footer>
 
-  <!-- Scripts dari child -->
-  @stack('scripts')
+    @vite('resources/js/app.js')
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn')?.addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+    </script>
+
+    @stack('scripts')
 </body>
 </html>

@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Pendaftaran;
 use Illuminate\Http\Request;
+use App\Models\Pendaftaran;
 
 class PendaftaranController extends Controller
 {
@@ -12,7 +12,9 @@ class PendaftaranController extends Controller
      */
     public function index()
     {
-        //
+        // Contoh: tampilkan daftar pendaftar
+        $pendaftarans = Pendaftaran::latest()->get();
+        return view('pendaftaran.index', compact('pendaftarans'));
     }
 
     /**
@@ -31,7 +33,7 @@ class PendaftaranController extends Controller
         $validated = $request->validate([
             'nama'        => 'required|string|max:255',
             'email'       => 'required|email|max:255',
-            // Regex valid untuk format nomor Indonesia: +62 / 62 / 08 diikuti angka
+            // Nomor HP: +62 / 62 / 08 diikuti angka 8–13 digit
             'nomor_hp'    => [
                 'required',
                 'regex:/^(\+62|62|0)8[1-9][0-9]{6,11}$/'
@@ -42,7 +44,7 @@ class PendaftaranController extends Controller
             'beasiswa_id' => 'required|exists:beasiswas,id',
         ]);
 
-        // Simpan file
+        // Simpan file ke storage/app/public/berkas
         $filePath = $request->file('berkas')->store('berkas', 'public');
 
         // Ubah nama field 'berkas' ke 'file_path'
@@ -52,41 +54,7 @@ class PendaftaranController extends Controller
         // Simpan ke tabel pendaftarans
         Pendaftaran::create($validated);
 
-        return redirect()->route('pendaftaran.index')
+        return redirect()->route('index')
             ->with('success', 'Pendaftaran berhasil disimpan.');
-    }
-
-
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Pendaftaran $pendaftaran)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Pendaftaran $pendaftaran)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Pendaftaran $pendaftaran)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Pendaftaran $pendaftaran)
-    {
-        //
     }
 }

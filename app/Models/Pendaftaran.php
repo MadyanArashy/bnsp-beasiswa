@@ -13,6 +13,11 @@ class Pendaftaran extends Model
         "semester",
         "ipk",
         "file_path",
-        "beasiswa_id"
+        "beasiswa_id",
+        "verifikasi"
     ];
+
+    public function beasiswa() {
+        return $this->belongsTo(Beasiswa::class, 'beasiswa_id');
+    }
 }
