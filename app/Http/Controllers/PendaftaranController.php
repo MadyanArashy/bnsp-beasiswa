@@ -34,9 +34,9 @@ class PendaftaranController extends Controller
             'nama'        => 'required|string|max:255',
             'email'       => 'required|email|max:255',
             // Nomor HP: +62 / 62 / 08 diikuti angka 8–13 digit
-            'nomor_hp'    => [
+            'nomor_hp' => [
                 'required',
-                'regex:/^(\+62|62|0)8[1-9][0-9]{6,11}$/'
+                'regex:/^(?:\+62|62|0)[-\s]*8[1-9](?:[-\s]*\d){7,12}$/'
             ],
             'semester'    => 'required|integer|min:1|max:14',
             'ipk'         => 'required|numeric|between:0,4.00',

@@ -55,17 +55,19 @@
                                required>
                     </div>
 
-                    <!-- Nomor HP -->
+                   <!-- Nomor HP -->
                     <div class="form-group md:col-span-2">
                         <label for="nomorHpInput" class="block text-sm font-medium text-gray-700 mb-2">
                             Nomor Telepon <span class="text-red-500">*</span>
                         </label>
                         <input type="tel"
-                               name="nomor_hp"
-                               id="nomorHpInput"
-                               placeholder="+62 812-3456-7891"
-                               class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
-                               required>
+                            name="nomor_hp"
+                            id="nomorHpInput"
+                            placeholder="+62 81234567891 atau 081234567891"
+                            pattern="^(\+62\d+|\d+)$"
+                            title="Gunakan format +62xxxxxxxxxx atau hanya angka (tanpa spasi atau simbol)."
+                            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
+                            required>
                     </div>
                 </div>
             </div>
@@ -141,6 +143,11 @@
                             <option value="{{ $option->id }}">{{ $option->nama }}</option>
                         @endforeach
                     </select>
+                    <div class="w-full px-4 py-2 rounded-full bg-red-300" id="ipkCheck">
+                        <p class="text-white text-sm">
+                            Anda tidak bisa pilih beasiswa karena IPK tidak cukup!
+                        </p>
+                    </div>
                 </div>
             </div>
 
@@ -174,6 +181,7 @@
                     <span class="text-red-500">*</span> Wajib diisi
                 </p>
                 <button type="submit"
+                        id="submitButton"
                         class="px-8 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200 flex items-center space-x-2">
                     <span>Daftar Sekarang</span>
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -194,19 +202,45 @@
     }
 
     function rerollIPK() {
-        const ipkInput = document.getElementById("ipkInput");
-        const newIPK = randomDecimal(1, 4);
-        ipkInput.value = newIPK;
+    const ipkInput = document.getElementById("ipkInput");
+    const beasiswaInput = document.getElementById("beasiswaInput");
+    const submitButton = document.getElementById("submitButton");
+    const ipkCheck = document.getElementById("ipkCheck");
+    const newIPK = randomDecimal(1, 4);
+    ipkInput.value = newIPK;
 
-        // Add a subtle animation
-        ipkInput.classList.add('ring-2', 'ring-amber-400');
-        setTimeout(() => {
-            ipkInput.classList.remove('ring-2', 'ring-amber-400');
-        }, 500);
+    // Add a subtle animation
+    ipkInput.classList.add('ring-2', 'ring-amber-400');
+    setTimeout(() => {
+        ipkInput.classList.remove('ring-2', 'ring-amber-400');
+    }, 500);
+
+    // Enable or disable inputs based on IPK value
+    if (newIPK < 3) {
+        beasiswaInput.setAttribute("disabled", true);
+        submitButton.setAttribute("disabled", true);
+        ipkCheck.classList.remove("hidden");
+    } else {
+        beasiswaInput.removeAttribute("disabled");
+        submitButton.removeAttribute("disabled");
+        ipkCheck.classList.add("hidden");
     }
-
+}
     document.addEventListener("DOMContentLoaded", () => {
         rerollIPK();
     });
+    document.getElementById('nomorHpInput').addEventListener('input', function (e) {
+    let value = e.target.value;
+
+    // Hanya izinkan angka dan + di awal
+    value = value.replace(/[^\d+]/g, '');  // hapus semua kecuali angka dan +
+
+    // Hanya izinkan satu + dan harus di awal
+    if (value.includes('+')) {
+        value = '+' + value.replace(/\+/g, '').trim();
+    }
+
+    e.target.value = value;
+});
 </script>
 @endpush
