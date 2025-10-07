@@ -22,10 +22,16 @@
                 </div>
 
                 <nav role="navigation" class="hidden md:flex space-x-1">
-                    <a href="/" class="px-4 py-2 rounded-lg text-sm font-medium transition-all {{ request()->is('/') ? 'bg-amber-500 text-white shadow-md' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-600' }}">
+                    <a href="{{ route('beasiswa.create') }}" class="px-4 py-2 rounded-lg text-sm font-medium transition-all {{ request()->routeIs('beasiswa.create') ? 'bg-amber-500 text-white shadow-md' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-600' }}">
+                        Tambah Beasiswa
+                    </a>
+                    <a href="{{ route('beasiswa.index') }}" class="px-4 py-2 rounded-lg text-sm font-medium transition-all {{ request()->routeIs('beasiswa.index') ? 'bg-amber-500 text-white shadow-md' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-600' }}">
+                        List Beasiswa
+                    </a>
+                    <a href="{{ route('index') }}" class="px-4 py-2 rounded-lg text-sm font-medium transition-all {{ request()->routeIs('index') ? 'bg-amber-500 text-white shadow-md' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-600' }}">
                         Daftar Beasiswa
                     </a>
-                    <a href="/list" class="px-4 py-2 rounded-lg text-sm font-medium transition-all {{ request()->is('list') ? 'bg-amber-500 text-white shadow-md' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-600' }}">
+                    <a href="{{ route('pendaftaran.index') }}" class="px-4 py-2 rounded-lg text-sm font-medium transition-all {{ request()->routeIs('pendaftaran.index') ? 'bg-amber-500 text-white shadow-md' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-600' }}">
                         List Pendaftar
                     </a>
                 </nav>
@@ -52,7 +58,7 @@
 
     <!-- Success notification -->
     @if(session("success"))
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 absolute">
             <div id="successMessage" class="bg-green-50 border-l-4 border-green-500 rounded-lg p-4 shadow-sm animate-fade-in">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center">

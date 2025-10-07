@@ -29,7 +29,7 @@ return new class extends Migration
                 'Sp-2',
                 'Sertifikasi'
             ]);
-            $table->enum('tipe', ["Akademik, Non-Akademik"]);
+            $table->enum('tipe', ["Akademik", "Non-Akademik"]);
             $table->boolean("tersedia");
         });
     }

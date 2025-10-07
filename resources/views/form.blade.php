@@ -130,23 +130,72 @@
                     Pilihan Beasiswa
                 </h3>
 
-                <div class="form-group">
-                    <label for="beasiswaInput" class="block text-sm font-medium text-gray-700 mb-2">
-                        Jenis Beasiswa <span class="text-red-500">*</span>
-                    </label>
-                    <select name="beasiswa_id"
-                            id="beasiswaInput"
-                            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
-                            required>
-                        <option value="" selected disabled>-- Pilih Beasiswa --</option>
-                        @foreach ($beasiswas as $option)
-                            <option value="{{ $option->id }}">{{ $option->nama }}</option>
-                        @endforeach
-                    </select>
-                    <div class="w-full px-4 py-2 rounded-full bg-red-300" id="ipkCheck">
-                        <p class="text-white text-sm">
-                            Anda tidak bisa pilih beasiswa karena IPK tidak cukup!
-                        </p>
+                <div class="space-y-6">
+                    <!-- Jenjang Pendidikan -->
+                    <div class="form-group">
+                        <label for="jenjangInput" class="block text-sm font-medium text-gray-700 mb-2">
+                            Jenjang Pendidikan <span class="text-red-500">*</span>
+                        </label>
+                        <select name="jenjang"
+                                id="jenjangInput"
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
+                                required>
+                            <option value="" selected disabled>-- Pilih Jenjang Pendidikan --</option>
+                            <option value="SMA/K">SMA/Sederajat</option>
+                            <option value="D1">D1 (Diploma 1)</option>
+                            <option value="D2">D2 (Diploma 2)</option>
+                            <option value="D3">D3 (Diploma 3)</option>
+                            <option value="D4">D4 (Diploma 4)</option>
+                            <option value="S1">S1 (Sarjana)</option>
+                            <option value="S2">S2 (Magister)</option>
+                            <option value="S3">S3 (Doktor)</option>
+                            <option value="Profesi">Profesi</option>
+                            <option value="Sp-1">Sp-1 (Spesialis 1)</option>
+                            <option value="Sp-2">Sp-2 (Spesialis 2)</option>
+                            <option value="Sertifikasi">Sertifikasi</option>
+                        </select>
+                    </div>
+
+                    <!-- Jenis Beasiswa -->
+                    <div class="form-group">
+                        <label for="beasiswaInput" class="block text-sm font-medium text-gray-700 mb-2">
+                            Jenis Beasiswa <span class="text-red-500">*</span>
+                        </label>
+                        <select name="beasiswa_id"
+                                id="beasiswaInput"
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
+                                required
+                                disabled>
+                            <option value="" selected disabled>-- Pilih Jenjang Terlebih Dahulu --</option>
+                            @foreach ($beasiswas as $option)
+                                <option value="{{ $option->id }}"
+                                        data-gelar="{{ $option->gelar }}"
+                                        data-tersedia="{{ $option->tersedia ? '1' : '0' }}"
+                                        data-tipe="{{ $option->tipe }}">
+                                    {{ $option->nama }} ({{ $option->gelar }}) - {{ $option->tipe }}
+                                </option>
+                            @endforeach
+                        </select>
+
+                        <!-- IPK Check Warning -->
+                        <div class="w-full px-4 py-2 rounded-lg bg-red-100 border border-red-300 mt-2 hidden" id="ipkCheck">
+                            <p class="text-red-700 text-sm flex items-center">
+                                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+                                </svg>
+                                Anda tidak bisa pilih beasiswa karena IPK tidak cukup (minimal 3.00)
+                            </p>
+                        </div>
+
+                        <!-- No Beasiswa Available Warning -->
+                        <div class="w-full px-4 py-2 rounded-lg bg-yellow-100 border border-yellow-300 mt-2 hidden" id="noBeasiswaCheck">
+                            <p class="text-yellow-700 text-sm flex items-center">
+                                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                                </svg>
+                                Tidak ada beasiswa tersedia untuk jenjang pendidikan yang dipilih
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -182,7 +231,7 @@
                 </p>
                 <button type="submit"
                         id="submitButton"
-                        class="px-8 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200 flex items-center space-x-2">
+                        class="px-8 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200 flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100">
                     <span>Daftar Sekarang</span>
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
@@ -202,45 +251,130 @@
     }
 
     function rerollIPK() {
-    const ipkInput = document.getElementById("ipkInput");
-    const beasiswaInput = document.getElementById("beasiswaInput");
-    const submitButton = document.getElementById("submitButton");
-    const ipkCheck = document.getElementById("ipkCheck");
-    const newIPK = randomDecimal(1, 4);
-    ipkInput.value = newIPK;
+        const ipkInput = document.getElementById("ipkInput");
+        const beasiswaInput = document.getElementById("beasiswaInput");
+        const jenjangInput = document.getElementById("jenjangInput");
+        const submitButton = document.getElementById("submitButton");
+        const ipkCheck = document.getElementById("ipkCheck");
+        const newIPK = randomDecimal(1, 4);
+        ipkInput.value = newIPK;
 
-    // Add a subtle animation
-    ipkInput.classList.add('ring-2', 'ring-amber-400');
-    setTimeout(() => {
-        ipkInput.classList.remove('ring-2', 'ring-amber-400');
-    }, 500);
+        // Add a subtle animation
+        ipkInput.classList.add('ring-2', 'ring-amber-400');
+        setTimeout(() => {
+            ipkInput.classList.remove('ring-2', 'ring-amber-400');
+        }, 500);
 
-    // Enable or disable inputs based on IPK value
-    if (newIPK < 3) {
-        beasiswaInput.setAttribute("disabled", true);
-        submitButton.setAttribute("disabled", true);
-        ipkCheck.classList.remove("hidden");
-    } else {
-        beasiswaInput.removeAttribute("disabled");
-        submitButton.removeAttribute("disabled");
-        ipkCheck.classList.add("hidden");
+        // Enable or disable inputs based on IPK value
+        if (newIPK < 3) {
+            beasiswaInput.setAttribute("disabled", true);
+            jenjangInput.setAttribute("disabled", true);
+            submitButton.setAttribute("disabled", true);
+            ipkCheck.classList.remove("hidden");
+        } else {
+            jenjangInput.removeAttribute("disabled");
+            ipkCheck.classList.add("hidden");
+
+            // Only enable beasiswa input if jenjang is selected
+            const selectedJenjang = jenjangInput.value;
+            if (selectedJenjang) {
+                filterBeasiswaByJenjang();
+            } else {
+                beasiswaInput.setAttribute("disabled", true);
+            }
+
+            // Check if beasiswa is selected to enable submit
+            checkSubmitButton();
+        }
     }
-}
+
+    // Filter beasiswa berdasarkan jenjang pendidikan
+    function filterBeasiswaByJenjang() {
+        const jenjangInput = document.getElementById("jenjangInput");
+        const beasiswaInput = document.getElementById("beasiswaInput");
+        const noBeasiswaCheck = document.getElementById("noBeasiswaCheck");
+        const selectedJenjang = jenjangInput.value;
+
+        // Reset beasiswa selection
+        beasiswaInput.value = "";
+
+        // Get all options
+        const options = beasiswaInput.querySelectorAll("option");
+        let hasAvailableBeasiswa = false;
+
+        // Hide all options first
+        options.forEach(option => {
+            if (option.value === "") {
+                option.style.display = "block";
+                return;
+            }
+
+            const gelar = option.getAttribute("data-gelar");
+            const tersedia = option.getAttribute("data-tersedia");
+
+            // Show only matching jenjang and available beasiswa
+            if (gelar === selectedJenjang && tersedia === "1") {
+                option.style.display = "block";
+                hasAvailableBeasiswa = true;
+            } else {
+                option.style.display = "none";
+            }
+        });
+
+        // Enable/disable beasiswa input based on availability
+        if (hasAvailableBeasiswa) {
+            beasiswaInput.removeAttribute("disabled");
+            beasiswaInput.querySelector("option[value='']").textContent = "-- Pilih Beasiswa --";
+            noBeasiswaCheck.classList.add("hidden");
+        } else {
+            beasiswaInput.setAttribute("disabled", true);
+            beasiswaInput.querySelector("option[value='']").textContent = "-- Tidak Ada Beasiswa Tersedia --";
+            noBeasiswaCheck.classList.remove("hidden");
+        }
+
+        checkSubmitButton();
+    }
+
+    // Check if submit button should be enabled
+    function checkSubmitButton() {
+        const ipkInput = document.getElementById("ipkInput");
+        const beasiswaInput = document.getElementById("beasiswaInput");
+        const submitButton = document.getElementById("submitButton");
+        const ipk = parseFloat(ipkInput.value);
+        const beasiswaSelected = beasiswaInput.value;
+
+        if (ipk >= 3 && beasiswaSelected) {
+            submitButton.removeAttribute("disabled");
+        } else {
+            submitButton.setAttribute("disabled", true);
+        }
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
         rerollIPK();
+
+        // Add event listener for jenjang selection
+        const jenjangInput = document.getElementById("jenjangInput");
+        jenjangInput.addEventListener("change", filterBeasiswaByJenjang);
+
+        // Add event listener for beasiswa selection
+        const beasiswaInput = document.getElementById("beasiswaInput");
+        beasiswaInput.addEventListener("change", checkSubmitButton);
     });
+
+    // Format nomor HP
     document.getElementById('nomorHpInput').addEventListener('input', function (e) {
-    let value = e.target.value;
+        let value = e.target.value;
 
-    // Hanya izinkan angka dan + di awal
-    value = value.replace(/[^\d+]/g, '');  // hapus semua kecuali angka dan +
+        // Hanya izinkan angka dan + di awal
+        value = value.replace(/[^\d+]/g, '');  // hapus semua kecuali angka dan +
 
-    // Hanya izinkan satu + dan harus di awal
-    if (value.includes('+')) {
-        value = '+' + value.replace(/\+/g, '').trim();
-    }
+        // Hanya izinkan satu + dan harus di awal
+        if (value.includes('+')) {
+            value = '+' + value.replace(/\+/g, '').trim();
+        }
 
-    e.target.value = value;
-});
+        e.target.value = value;
+    });
 </script>
 @endpush
