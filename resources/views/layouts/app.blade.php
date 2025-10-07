@@ -53,10 +53,19 @@
     <!-- Success notification -->
     @if(session("success"))
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
-            <div class="bg-green-50 border-l-4 border-green-500 rounded-lg p-4 shadow-sm animate-fade-in">
-                <div class="flex items-center">
-                    <span class="text-green-500 text-xl mr-3">✓</span>
-                    <p class="text-green-800 font-medium">{{ session("success") }}</p>
+            <div id="successMessage" class="bg-green-50 border-l-4 border-green-500 rounded-lg p-4 shadow-sm animate-fade-in">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <span class="text-green-500 text-xl mr-3">✓</span>
+                        <p class="text-green-800 font-medium">{{ session("success") }}</p>
+                    </div>
+                    <button onclick="dismissSuccessMessage()"
+                            class="text-green-600 hover:text-green-800 hover:bg-green-100 rounded-full p-1 transition-all duration-200"
+                            aria-label="Close notification">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
                 </div>
             </div>
         </div>
@@ -67,7 +76,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="mt-auto bg-white border-t border-gray-200 py-6">
+    <footer class="mt-auto bg-white border-t border-gray-200 py-6 bottom-0">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-600 text-sm">
             <p>&copy; {{ date('Y') }} BNSP Beasiswa. All rights reserved.</p>
         </div>
@@ -80,6 +89,32 @@
         document.getElementById('mobile-menu-btn')?.addEventListener('click', function() {
             const menu = document.getElementById('mobile-menu');
             menu.classList.toggle('hidden');
+        });
+
+        // Dismiss success message with fade out animation
+        function dismissSuccessMessage() {
+            const messageElement = document.getElementById('successMessage');
+            if (messageElement) {
+                // Add fade out animation
+                messageElement.style.transition = 'opacity 0.3s ease-out, transform 0.3s ease-out';
+                messageElement.style.opacity = '0';
+                messageElement.style.transform = 'translateY(-10px)';
+
+                // Remove element after animation completes
+                setTimeout(() => {
+                    messageElement.parentElement.remove();
+                }, 300);
+            }
+        }
+
+        // Auto-dismiss success message after 5 seconds
+        document.addEventListener('DOMContentLoaded', function() {
+            const successMessage = document.getElementById('successMessage');
+            if (successMessage) {
+                setTimeout(() => {
+                    dismissSuccessMessage();
+                }, 5000);
+            }
         });
     </script>
 
