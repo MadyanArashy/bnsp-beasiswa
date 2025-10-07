@@ -9,6 +9,7 @@ class Beasiswa extends Model
     protected $fillable = [
         "nama",
         "gelar",
-        "tersedia"
+        "tipe",
+        "tersedia",
     ];
 }
